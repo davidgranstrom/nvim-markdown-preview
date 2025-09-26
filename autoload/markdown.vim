@@ -6,6 +6,7 @@
 let s:script_path = expand('<sfile>:p:h:h')
 let s:css_path = s:script_path . '/css/'
 let s:highlight_path = s:script_path . '/highlight/'
+let s:js_path = s:script_path . '/js/'
 
 let s:Pandoc = {'name': 'Pandoc'}
 let s:output_path = tempname() . '.html'
@@ -15,6 +16,7 @@ function! s:Pandoc.generate(theme, restart) abort
   let filename = expand('%:r')
   let stylesheet = s:css_path . a:theme . '.css'
   let highlight = s:highlight_path . a:theme . '.theme'
+  let mermaid_js = s:js_path . 'mermaid-init.js'
   let input_format = get(g:, 'nvim_markdown_preview_format', 'gfm')
 
   let self.server_index_path = s:output_path
@@ -36,6 +38,7 @@ function! s:Pandoc.generate(theme, restart) abort
           \ '--metadata',
           \ 'pagetitle='.filename,
           \ '--include-in-header='.l:stylesheet,
+          \ '--include-after-body='.l:mermaid_js,
           \ ],
           \ self
           \ )
