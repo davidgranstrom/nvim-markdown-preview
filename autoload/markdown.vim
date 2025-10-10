@@ -32,7 +32,7 @@ function! s:Pandoc.generate(theme, restart) abort
           \ '--standalone',
           \ '-t', 'html',
           \ '--katex',
-          \ '--highlight-style='.l:highlight,
+          \ '--syntax-highlighting='.l:highlight,
           \ '--metadata',
           \ 'pagetitle='.filename,
           \ '--include-in-header='.l:stylesheet,
